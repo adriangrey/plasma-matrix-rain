@@ -10,8 +10,10 @@
     <entry name="fadeSpeed"   type="int">    <default>5</default></entry>
     <entry name="colorMode"   type="int">    <default>0</default></entry>
     <entry name="singleColor" type="String"> <default>#00FF41</default></entry>
-    <entry name="paletteIndex"type="int">    <default>0</default></entry>
+    <entry name="paletteIndex" type="int">    <default>0</default></entry>
     <entry name="jitter"      type="int">    <default>0</default></entry>
-    <entry name="glitchChance"type="int">    <default>1</default></entry>
+    <entry name="glitchChance" type="Double"> <default>0.5</default></entry>
+    <entry name="vanishChance" type="Double"> <default>0.2</default></entry>
+    <entry name="fastChance"  type="Double"> <default>0.05</default></entry>
   </group>
 </kcfg>

@@ -1,4 +1,4 @@
-import QtQuick 2.0
+import QtQuick
 import QtQuick.Controls 2.5 as QQC2
 import org.kde.kirigami 2.4 as Kirigami
 
@@ -14,7 +14,23 @@ Kirigami.FormLayout {
     property string cfg_singleColor:  "#00FF41"
     property int    cfg_paletteIndex: 0
     property int    cfg_jitter:       0
-    property int    cfg_glitchChance: 1
+    property real   cfg_glitchChance: 0.5
+    property real   cfg_vanishChance: 0.2
+    property real   cfg_fastChance:   0.05
+
+    // a spin box for a percent with two decimals, which it holds as hundredths of a percent
+    component PercentBox: QQC2.SpinBox {
+        property real percent
+        signal edited(real percent)
+
+        from: 0; to: 10000; stepSize: 5
+        editable: true
+        value: Math.round(percent * 100)
+        validator: DoubleValidator { bottom: 0; top: 100; decimals: 2 }
+        textFromValue: (value, locale) => Number(value / 100).toLocaleString(locale, 'f', 2)
+        valueFromText: (text, locale) => Math.round(Number.fromLocaleString(locale, text) * 100)
+        onValueModified: edited(value / 100)
+    }
 
     QQC2.SpinBox {
         from: 8; to: 48
@@ -60,10 +76,19 @@ Kirigami.FormLayout {
         onValueChanged: { cfg_jitter = value; configurationChanged() }
         Kirigami.FormData.label: "Jitter (%):"
     }
-    QQC2.SpinBox {
-        from: 0; to: 100
-        value: cfg_glitchChance
-        onValueChanged: { cfg_glitchChance = value; configurationChanged() }
-        Kirigami.FormData.label: "Glitch Chance (%):"
+    PercentBox {
+        percent: cfg_glitchChance
+        onEdited: percent => { cfg_glitchChance = percent; configurationChanged() }
+        Kirigami.FormData.label: "Glitch (% per tick, 0=off):"
+    }
+    PercentBox {
+        percent: cfg_vanishChance
+        onEdited: percent => { cfg_vanishChance = percent; configurationChanged() }
+        Kirigami.FormData.label: "Vanishing Line (% per tick, 0=off):"
+    }
+    PercentBox {
+        percent: cfg_fastChance
+        onEdited: percent => { cfg_fastChance = percent; configurationChanged() }
+        Kirigami.FormData.label: "Fast Line (% per tick, 0=off):"
     }
 }

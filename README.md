@@ -12,16 +12,19 @@ A matrix rain wallpaper plugin for KDE Plasma 6, working on **Wayland and X11**.
 - Variable character size (±2px per character)
 - Configurable trail fade length
 - Glitch chance (random white flash)
+- Fast lines: now and then columns get a second line, two and a half times as fast as their own
+- Vanishing lines: some lines stop in the top three quarters of the screen and fade out
 - Jitter (randomness in fall speed)
 - Single color or multi-color palette modes
 - Works as desktop wallpaper and lock screen
+- Drawn by a shader on the graphics card, so it costs almost no CPU
 
 ## Requirements
 
 - KDE Plasma 6
 - Wayland or X11
 
-No compilation needed. Pure QML, no dependencies.
+No compilation needed and no dependencies: the compiled shader ships with the plugin.
 
 ## Install
 
@@ -67,7 +70,9 @@ Or via UI:
 | Color | Hex color for single color mode | #00FF41 |
 | Palette | Color palette for multi-color mode | Matrix Green |
 | Jitter | Randomness in fall speed (0=uniform) | 0 |
-| Glitch Chance | % chance of white character flash | 1 |
+| Glitch | % chance per tick that a line writes a white character (0=off) | 0.5 |
+| Vanishing Line | % chance per tick that a line stops and fades out (0=off) | 0.2 |
+| Fast Line | % chance per tick that a column gets a fast line (0=off) | 0.05 |
 
 ## Uninstall
 
@@ -92,7 +97,18 @@ com.github.safteinzz.matrixwallpaper/
     │   └── main.xml
     └── ui/
         ├── main.qml
-        └── config.qml
+        ├── config.qml
+        ├── rain.frag
+        └── rain.frag.qsb
+```
+
+## Changing the shader
+
+`main.qml` loads `rain.frag.qsb`, which is `rain.frag` compiled. After editing `rain.frag`, compile it again with Qt's shader baker (`qt6-shader-baker` on Debian, which installs `/usr/lib/qt6/bin/qsb`):
+
+```bash
+cd com.github.safteinzz.matrixwallpaper/contents/ui
+qsb --qt6 -o rain.frag.qsb rain.frag
 ```
 
 ## License
