@@ -186,5 +186,7 @@ void main() {
     rgb = max(rgb, drop(1.0, col, p));
     rgb = max(rgb, fastLine(col, p));
 
-    fragColor = vec4(rgb, 1.0) * qt_Opacity;
+    // near-black Matrix background (#050805) under the rain
+    vec3 bg = vec3(5.0, 8.0, 5.0) / 255.0;
+    fragColor = vec4(bg + rgb, 1.0) * qt_Opacity;
 }

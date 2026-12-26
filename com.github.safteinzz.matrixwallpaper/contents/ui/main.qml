@@ -33,7 +33,7 @@ WallpaperItem {
     // what is left on screen when the shader cannot load
     Rectangle {
         anchors.fill: parent
-        color: "black"
+        color: "#050805"
     }
 
     // every glyph drawn once into a texture, which the shader then picks cells from
